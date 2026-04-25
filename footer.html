@@ -1,0 +1,90 @@
+# --------------------------------------------------------------
+# NEPSBE — Núcleo de Estudos e Pesquisa em Saúde Baseada em Evidências
+# Site config (Jekyll, baseado em al-folio)
+# --------------------------------------------------------------
+
+title: NEPSBE
+short_title: NEPSBE
+description_pt: >
+  Núcleo de Estudos e Pesquisa em Saúde Baseada em Evidências.
+  Pesquisa em meta-pesquisa, epidemiologia clínica, GRADE, risco de viés
+  e fundamentos epistemológicos da medicina baseada em evidências.
+description_en: >
+  Research group on evidence-based health, clinical epidemiology, meta-research,
+  GRADE, risk of bias assessment, and the epistemological foundations of
+  evidence-based medicine.
+
+# URL do site (ajustar quando publicar)
+url: https://nepsbe.github.io
+baseurl: ""
+
+# Idiomas
+languages: ["pt", "en"]
+default_lang: "pt"
+exclude_from_localization: ["assets", "robots.txt"]
+
+# Build
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:title/
+
+# Incluir páginas em _pages no build
+include: ["_pages"]
+
+# Coleções
+collections:
+  news:
+    defaults:
+      layout: post
+    output: true
+    permalink: /news/:path/
+  projects:
+    output: true
+    permalink: /projects/:path/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: "_projects"
+    values:
+      layout: page
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-scholar
+  - jekyll-paginate-v2
+
+# jekyll-scholar (publicações via BibTeX)
+scholar:
+  last_name: [Pacheco, Riera]
+  style: apa
+  locale: pt-BR
+  source: /_bibliography
+  bibliography: papers.bib
+  bibliography_template: bib
+  sort_by: year,month
+  order: descending
+  group_by: year
+  group_order: descending
+
+# Paginação do blog/news
+pagination:
+  enabled: true
+  collection: posts
+  per_page: 5
+  permalink: "/page/:num/"
+
+# Excluir do build
+exclude:
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules

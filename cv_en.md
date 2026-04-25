@@ -1,25 +1,52 @@
----
-layout: page
-permalink: /contact/
-title: Contato
-description: Como entrar em contato com o NEPSBE.
-nav: true
-nav_order: 7
-lang: pt
----
+name: Build and deploy Jekyll site
 
-## Endereço institucional
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-**Hospital Sírio-Libanês**
-Rua Dona Adma Jafet, 91
-Bela Vista — São Paulo, SP
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-## E-mail
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
-Para colaborações de pesquisa, contato institucional ou questões metodológicas, escreva para o coordenador do grupo:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-- Rafael Leite Pacheco — `seu-email@dominio.com`
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
 
-## Outros canais
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v4
 
-- ORCID, Google Scholar e Lattes individuais estão na página de [CV](/cv/).
+      - name: Build
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site/"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

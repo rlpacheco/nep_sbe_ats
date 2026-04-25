@@ -1,25 +1,21 @@
----
-layout: page
-permalink: /cv/
-title: CV
-description: Currículos dos pesquisadores do grupo, em formato Lattes e/ou PDF.
-nav: true
-nav_order: 6
-lang: pt
----
+<header class="site-header">
+  <div class="container">
+    <a class="site-title" href="{% if page.lang == 'en' %}/en/{% else %}/{% endif %}">{{ site.short_title }}</a>
 
-## Currículo Lattes e CV em PDF
+    <nav class="site-nav">
+      {% assign current_lang = page.lang | default: site.default_lang %}
+      {% assign nav_pages = site.pages | where: 'nav', true | where: 'lang', current_lang | sort: 'nav_order' %}
+      {% for p in nav_pages %}
+        <a href="{{ p.permalink | relative_url }}"{% if page.url == p.permalink %} class="active"{% endif %}>{{ p.title }}</a>
+      {% endfor %}
+    </nav>
 
-### Rafael Leite Pacheco
-- [Currículo Lattes](http://lattes.cnpq.br/SEU-ID-AQUI){:target="_blank"}
-- [ORCID: 0000-0000-0000-0000](https://orcid.org/0000-0000-0000-0000){:target="_blank"}
-- [CV em PDF (português)]({{ '/assets/pdf/cv-rafael-pacheco.pdf' | relative_url }})
-- [CV in PDF (English)]({{ '/assets/pdf/cv-rafael-pacheco-en.pdf' | relative_url }})
-
-### Rachel Riera
-- [Currículo Lattes](http://lattes.cnpq.br/SEU-ID-AQUI){:target="_blank"}
-- [ORCID](https://orcid.org/0000-0000-0000-0000){:target="_blank"}
-
----
-
-*Substituir os IDs Lattes e ORCIDs pelos identificadores reais. Os arquivos PDF devem ser colocados em `/assets/pdf/`.*
+    <div class="lang-switcher">
+      {% if current_lang == 'pt' %}
+        <a href="/en/">EN</a> | <span class="active">PT</span>
+      {% else %}
+        <span class="active">EN</span> | <a href="/">PT</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
